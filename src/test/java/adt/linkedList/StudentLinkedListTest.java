@@ -24,7 +24,6 @@ public class StudentLinkedListTest {
 	private void getImplementations() {
 		lista1 = new SingleLinkedListImpl<Integer>();
 		lista2 = new SingleLinkedListImpl<Integer>();
-
 	}
 
 	@Test

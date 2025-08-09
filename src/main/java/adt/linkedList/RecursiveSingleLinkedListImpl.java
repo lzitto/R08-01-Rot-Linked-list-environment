@@ -1,7 +1,5 @@
 package adt.linkedList;
 
-import java.lang.reflect.Array;
-
 public class RecursiveSingleLinkedListImpl<T> implements LinkedList<T> {
 
     protected T data;
@@ -27,13 +25,13 @@ public class RecursiveSingleLinkedListImpl<T> implements LinkedList<T> {
 
     @Override
     public T search(T element) {
-        if (isEmpty() || element == null) {
+        if (isEmpty()) {
             return null;
-        }
-        if (element.equals(this.data)) {
+        } else if (this.data.equals(element)) {
             return this.data;
+        } else {
+            return next.search(element);
         }
-        return next.search(element);
     }
 
     @Override
@@ -51,10 +49,9 @@ public class RecursiveSingleLinkedListImpl<T> implements LinkedList<T> {
     @Override
     public void remove(T element) {
         if (!isEmpty() && element != null) {
-            if (element.equals(this.data)) {
-                // Copia os dados do próximo para o atual
-                this.data = next.data;
-                this.next = next.next;
+            if (this.data.equals(element)) {
+                this.data = next.getData();
+                this.next = next.getNext();
             } else {
                 next.remove(element);
             }
@@ -62,22 +59,19 @@ public class RecursiveSingleLinkedListImpl<T> implements LinkedList<T> {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public T[] toArray() {
-        int size = size();
-        T[] array = (T[]) new Object[size];
-        fillArray(array, 0);
+        T[] array = (T[]) new Object[size()];
+        toArray(array, 0);
         return array;
     }
 
-    private void fillArray(T[] array, int index) {
+    private void toArray(T[] array, int index) {
         if (!isEmpty()) {
             array[index] = this.data;
-            next.fillArray(array, index + 1);
+            next.toArray(array, index + 1);
         }
     }
 
-    // Getters e setters
     public T getData() {
         return data;
     }

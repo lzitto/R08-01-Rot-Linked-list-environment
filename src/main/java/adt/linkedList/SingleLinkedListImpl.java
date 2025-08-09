@@ -1,13 +1,11 @@
 package adt.linkedList;
 
-import java.lang.reflect.Array;
-
 public class SingleLinkedListImpl<T> implements LinkedList<T> {
 
     protected SingleLinkedListNode<T> head;
 
     public SingleLinkedListImpl() {
-        this.head = new SingleLinkedListNode<T>();
+        this.head = new SingleLinkedListNode<>();
     }
 
     @Override
@@ -17,68 +15,66 @@ public class SingleLinkedListImpl<T> implements LinkedList<T> {
 
     @Override
     public int size() {
-        int count = 0;
+        int size = 0;
         SingleLinkedListNode<T> aux = head;
         while (!aux.isNIL()) {
-            count++;
+            size++;
             aux = aux.getNext();
         }
-        return count;
+        return size;
     }
 
     @Override
     public T search(T element) {
-        if (element == null) return null;
-        SingleLinkedListNode<T> aux = head;
-        while (!aux.isNIL()) {
-            if (element.equals(aux.getData())) {
-                return aux.getData();
+        T result = null;
+        if (element != null) {
+            SingleLinkedListNode<T> aux = head;
+            while (!aux.isNIL()) {
+                if (aux.getData().equals(element)) {
+                    result = aux.getData();
+                    break;
+                }
+                aux = aux.getNext();
             }
-            aux = aux.getNext();
         }
-        return null;
+        return result;
     }
 
     @Override
     public void insert(T element) {
-        if (element == null) return;
-
-        SingleLinkedListNode<T> aux = head;
-        while (!aux.isNIL()) {
-            aux = aux.getNext();
+        if (element != null) {
+            if (isEmpty()) {
+                head = new SingleLinkedListNode<>(element, new SingleLinkedListNode<>());
+            } else {
+                SingleLinkedListNode<T> aux = head;
+                while (!aux.getNext().isNIL()) {
+                    aux = aux.getNext();
+                }
+                aux.setNext(new SingleLinkedListNode<>(element, new SingleLinkedListNode<>()));
+            }
         }
-        aux.setData(element);
-        aux.setNext(new SingleLinkedListNode<T>());
     }
 
     @Override
     public void remove(T element) {
-        if (isEmpty() || element == null) return;
-
-        if (element.equals(head.getData())) {
-            head = head.getNext();
-            return;
-        }
-
-        SingleLinkedListNode<T> aux = head;
-        while (!aux.isNIL() && !aux.getNext().isNIL()) {
-            if (element.equals(aux.getNext().getData())) {
-                aux.setNext(aux.getNext().getNext());
-                return;
+        if (element != null && !isEmpty()) {
+            if (head.getData().equals(element)) {
+                head = head.getNext();
+            } else {
+                SingleLinkedListNode<T> aux = head;
+                while (!aux.getNext().isNIL() && !aux.getNext().getData().equals(element)) {
+                    aux = aux.getNext();
+                }
+                if (!aux.getNext().isNIL()) {
+                    aux.setNext(aux.getNext().getNext());
+                }
             }
-            aux = aux.getNext();
         }
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public T[] toArray() {
-        int size = size();
-        if (size == 0) {
-            return (T[]) new Object[0];
-        }
-        T firstData = head.getData();
-        T[] array = (T[]) Array.newInstance(firstData.getClass(), size);
+        T[] array = (T[]) new Object[size()];
         SingleLinkedListNode<T> aux = head;
         int i = 0;
         while (!aux.isNIL()) {

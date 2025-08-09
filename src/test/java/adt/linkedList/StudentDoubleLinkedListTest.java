@@ -23,11 +23,10 @@ public class StudentDoubleLinkedListTest extends StudentLinkedListTest {
 	}
 
 	private void getImplementations() {
-	
-    	// Instancia as implementações para os testes
-    	lista1 = new DoubleLinkedListImpl<  	lista2 = new DoubleLinkedListImpl<>();
-
-	
+		lista1 = new DoubleLinkedListImpl<>();
+    	lista2 = new DoubleLinkedListImpl<>();
+    	lista3 = new DoubleLinkedListImpl<>();
+	}
 
 	// Métodos de DoubleLinkedList
 

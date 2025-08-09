@@ -5,72 +5,51 @@ public class DoubleLinkedListImpl<T> extends SingleLinkedListImpl<T> implements 
     protected DoubleLinkedListNode<T> last;
 
     public DoubleLinkedListImpl() {
-        this.head = new DoubleLinkedListNode<>(); // head como nó duplo
-        this.last = (DoubleLinkedListNode<T>) this.head;
+        this.head = new DoubleLinkedListNode<>();
+        this.last = (DoubleLinkedListNode<T>) head;
     }
 
     @Override
     public void insert(T element) {
         if (element != null) {
+            DoubleLinkedListNode<T> newNode = new DoubleLinkedListNode<>();
+            newNode.setData(element);
+            newNode.setNext(new DoubleLinkedListNode<>());
+            newNode.setPrevious(last);
+
             if (isEmpty()) {
-                DoubleLinkedListNode<T> newNode = new DoubleLinkedListNode<>(element, new DoubleLinkedListNode<>(), new DoubleLinkedListNode<>());
-                this.head = newNode;
-                this.last = newNode;
+                head = newNode;
             } else {
-                DoubleLinkedListNode<T> nil = new DoubleLinkedListNode<>();
-                DoubleLinkedListNode<T> newNode = new DoubleLinkedListNode<>(element, nil, last);
                 last.setNext(newNode);
-                this.last = newNode;
             }
+            last = newNode;
         }
     }
 
     @Override
     public void insertFirst(T element) {
         if (element != null) {
-            if (isEmpty()) {
-                DoubleLinkedListNode<T> newNode = new DoubleLinkedListNode<>(element, new DoubleLinkedListNode<>(), new DoubleLinkedListNode<>());
-                this.head = newNode;
-                this.last = newNode;
-            } else {
-                DoubleLinkedListNode<T> newNode = new DoubleLinkedListNode<>(element, (DoubleLinkedListNode<T>) head, new DoubleLinkedListNode<>());
-                ((DoubleLinkedListNode<T>) head).setPrevious(newNode);
-                head = newNode;
-            }
-        }
-    }
+            DoubleLinkedListNode<T> newNode = new DoubleLinkedListNode<>();
+            newNode.setData(element);
+            newNode.setNext((DoubleLinkedListNode<T>) head);
+            newNode.setPrevious(new DoubleLinkedListNode<>());
 
-    @Override
-    public void remove(T element) {
-        if (element != null && !isEmpty()) {
-            if (head.getData().equals(element)) {
-                removeFirst();
-            } else if (last.getData().equals(element)) {
-                removeLast();
+            if (isEmpty()) {
+                last = newNode;
             } else {
-                DoubleLinkedListNode<T> current = (DoubleLinkedListNode<T>) head;
-                while (!current.isNIL()) {
-                    if (current.getData().equals(element)) {
-                        DoubleLinkedListNode<T> prev = current.getPrevious();
-                        DoubleLinkedListNode<T> next = (DoubleLinkedListNode<T>) current.getNext();
-                        prev.setNext(next);
-                        next.setPrevious(prev);
-                        break;
-                    }
-                    current = (DoubleLinkedListNode<T>) current.getNext();
-                }
+                ((DoubleLinkedListNode<T>) head).setPrevious(newNode);
             }
+            head = newNode;
         }
     }
 
     @Override
     public void removeFirst() {
         if (!isEmpty()) {
-            if (head == last) { // Só um elemento
-                head = new DoubleLinkedListNode<>();
+            head = head.getNext();
+            if (head.isNIL()) {
                 last = (DoubleLinkedListNode<T>) head;
             } else {
-                head = head.getNext();
                 ((DoubleLinkedListNode<T>) head).setPrevious(new DoubleLinkedListNode<>());
             }
         }
@@ -79,7 +58,7 @@ public class DoubleLinkedListImpl<T> extends SingleLinkedListImpl<T> implements 
     @Override
     public void removeLast() {
         if (!isEmpty()) {
-            if (head == last) { // Só um elemento
+            if (head == last) {
                 head = new DoubleLinkedListNode<>();
                 last = (DoubleLinkedListNode<T>) head;
             } else {
